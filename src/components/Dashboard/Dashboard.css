@@ -49,3 +49,13 @@ button {
 .title {
     text-align: center;
 }
+
+.page.dark {
+  background: #111;
+  color: white;
+}
+
+.page.light {
+  background: white;
+  color: black;
+}

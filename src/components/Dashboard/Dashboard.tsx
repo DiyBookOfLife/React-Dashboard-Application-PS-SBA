@@ -15,6 +15,8 @@ export default function Dashboard() {
   const [tasks, setTasks] = useState<Task[]>([]);
   // Stores current filter selections (status / priority)
   const [filters, setFilters] = useState<Filters>({});
+  // Stores the theme color
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
   // Adds a new task coming from TaskForm
   function handleAddTask(newTask: Task) {
@@ -33,11 +35,6 @@ export default function Dashboard() {
     setTasks((prev) => prev.filter((t) => t.id !== id));
   }
 
-  useEffect(() => {
-    const saved = localStorage.getItem("tasks");
-    if (saved) setTasks(JSON.parse(saved));
-  }, []);
-
   // Load tasks when component mounts
   useEffect(() => {
     const saved = localStorage.getItem("tasks");
@@ -50,9 +47,36 @@ export default function Dashboard() {
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
+
+  // Switches theme from light to dark
+  function toggleTheme() {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  }
+
+  // Tasks stats
+  const stats = {
+    total: tasks.length,
+    completed: tasks.filter((t) => t.status === "completed").length,
+    pending: tasks.filter((t) => t.status === "pending").length,
+    inProgress: tasks.filter((t) => t.status === "in-progress").length,
+  };
+
   return (
-    <div className="page">
-      <h1 className="title">Daily Task Dashboard</h1>
+    <div className={`page ${theme}`}>
+      <h1 className="title">
+        Daily Task Dashboard{" "}
+        <button onClick={toggleTheme}>
+          {theme === "light" ? "Dark Mode" : "Light Mode"}
+        </button>
+      </h1>
+
+      <div className="stats">
+        <p>Total: {stats.total}</p>
+        <p>Completed: {stats.completed}</p>
+        <p>Pending: {stats.pending}</p>
+        <p>In Progress: {stats.inProgress}</p>
+      </div>
+
       <div className="formRow">
         <TaskForm onAddTask={handleAddTask} />
       </div>

@@ -1,12 +1,13 @@
 // TaskFilter allows user to filter tasks by status
-import type { TaskFilterProps } from "../../types";
+import type { TaskFilterProps, TaskStatus } from "../../types";
 import React from "react";
 
 export default function TaskFilter({ onFilterChange }: TaskFilterProps) {
   function handleStatusChange(e: React.ChangeEvent<HTMLSelectElement>) {
     // If empty value selected, remove filter
     onFilterChange({
-      status: e.target.value === "" ? undefined : (e.target.value as any),
+      status:
+        e.target.value === "" ? undefined : (e.target.value as TaskStatus),
     });
   }
 
